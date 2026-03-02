@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Productos</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/clientes.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar" id="sidebar">
+        <a href="dashboard.html">← Volver</a>
+    </div>
+
+    <div class="content">
+        <h2>Gestión de Productos</h2>
+
+        <!-- FORMULARIO -->
+        <div class="card">
+            <div class="form-container">
+                <input type="hidden" id="id_producto">
+
+                <input type="text" id="nombre" placeholder="Nombre">
+                <input type="text" id="descripcion" placeholder="Descripción">
+
+                <input type="number" id="precio_compra" placeholder="Precio Compra">
+                <input type="number" id="precio_venta" placeholder="Precio Venta">
+
+                <input type="number" id="stock" placeholder="Stock">
+                <input type="number" id="stock_minimo" placeholder="Stock mínimo">
+
+                <select id="categoria"></select>
+                <select id="marca"></select>
+                <select id="proveedor"></select>
+
+                <button class="btn btn-primary" onclick="guardarProducto()">
+                    Guardar Producto
+                </button>
+            </div>
+        </div>
+
+        <!-- BUSCADOR -->
+        <input type="text" id="buscar" placeholder="Buscar producto..." onkeyup="buscarProducto()">
+
+        <!-- TABLA -->
+        <div class="card">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Precio Venta</th>
+                            <th>Stock</th>
+                            <th>Categoría</th>
+                            <th>Marca</th>
+                            <th>Proveedor</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProductos"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="contenedorMensajes"></div>
+
+<!-- ================= MODAL EDITAR PRODUCTO ================= -->
+<div id="modalEditar" class="modal">
+  <div class="modal-content">
+    <h3>Actualizar Producto</h3>
+    <input type="hidden" id="edit_id">
+    <input type="text" id="edit_nombre" placeholder="Nombre">
+    <input type="text" id="edit_descripcion" placeholder="Descripción">
+    <input type="number" id="edit_precio_compra" placeholder="Precio Compra">
+    <input type="number" id="edit_precio_venta" placeholder="Precio Venta">
+    <input type="number" id="edit_stock" placeholder="Stock">
+    <input type="number" id="edit_stock_minimo" placeholder="Stock mínimo">
+    <select id="edit_categoria"></select>
+    <select id="edit_marca"></select>
+    <select id="edit_proveedor"></select>
+
+    <div class="modal-buttons">
+        <button class="btn btn-warning" onclick="actualizarProducto()">
+            Actualizar
+        </button>
+        <button class="btn btn-danger" onclick="cerrarModal()">
+            Cancelar
+        </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/productos.js"></script>
+</body>
+</html>

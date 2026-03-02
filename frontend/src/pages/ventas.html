@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ventas</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/clientes.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <a href="dashboard.html">← Volver</a>
+    </div>
+
+    <div class="content">
+        <h2>Gestión de Ventas</h2>
+
+        <!-- ================= REGISTRAR VENTA ================= -->
+        <div class="card">
+            <h3>Nueva Venta</h3>
+
+            <label>Cliente:</label>
+            <select id="cliente"></select>
+
+            <div class="form-container">
+                <select id="producto"></select>
+                <input type="number" id="cantidad" placeholder="Cantidad" min="1">
+                <button class="btn btn-primary" onclick="agregarProducto()">
+                    Agregar
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th>Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCarrito"></tbody>
+                </table>
+            </div>
+
+            <h3>Total: $<span id="total">0.00</span></h3>
+
+            <button class="btn btn-success" onclick="finalizarVenta()">
+                Finalizar Venta
+            </button>
+        </div>
+
+        <!-- ================= LISTADO VENTAS ================= -->
+        <div class="card">
+            <h3>Historial de Ventas</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Total</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaVentas"></tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<div id="contenedorMensajes"></div>
+
+<!-- ================= MODAL ACTUALIZAR ================= -->
+<div id="modalEditar" class="modal">
+  <div class="modal-content">
+    <h3>Actualizar Venta</h3>
+
+    <input type="hidden" id="edit_id_venta">
+
+    <div id="editDetalle"></div>
+
+    <div class="modal-buttons">
+        <button class="btn btn-warning" onclick="guardarActualizacion()">
+            Guardar Cambios
+        </button>
+        <button class="btn btn-danger" onclick="cerrarModal()">
+            Cancelar
+        </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/ventas.js"></script>
+</body>
+</html>

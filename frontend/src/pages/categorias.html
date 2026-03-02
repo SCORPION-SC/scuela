@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Categorías</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/clientes.css"> <!-- reutilizamos estilos -->
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <a href="dashboard.html">← Volver</a>
+    </div>
+
+    <div class="content">
+
+        <h2>Gestión de Categorías</h2>
+
+        <!-- FORMULARIO -->
+        <div class="card">
+            <div class="form-container">
+                <input type="text" id="nombre" placeholder="Nombre categoría">
+                <input type="text" id="descripcion" placeholder="Descripción">
+
+                <button class="btn btn-primary" onclick="guardarCategoria()">
+                    Guardar Categoría
+                </button>
+            </div>
+        </div>
+
+        <!-- BUSCADOR -->
+        <input type="text" id="buscar" placeholder="Buscar categoría..." onkeyup="buscarCategoria()">
+
+        <!-- TABLA -->
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCategorias"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL EDITAR -->
+<div id="modalEditar" class="modal">
+  <div class="modal-content">
+    <h3>Actualizar Categoría</h3>
+
+    <input type="hidden" id="edit_id">
+    <input type="text" id="edit_nombre" placeholder="Nombre">
+    <input type="text" id="edit_descripcion" placeholder="Descripción">
+
+    <div class="modal-buttons">
+        <button class="btn btn-warning" onclick="actualizarCategoria()">Actualizar</button>
+        <button class="btn btn-danger" onclick="cerrarModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="contenedorMensajes"></div>
+
+<script src="../js/categorias.js"></script>
+</body>
+</html>

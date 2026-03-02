@@ -1,0 +1,65 @@
+/* Layout general */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Contenedor principal */
+.dashboard {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 230px;
+    background-color: #1e3c72;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+/* Botón cerrar sesión */
+.sidebar button {
+    margin-top: auto;
+    padding: 10px;
+    border: none;
+    background-color: #c0392b;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+.sidebar button:hover {
+    background-color: #e74c3c;
+}
+
+/* Área principal */
+.content {
+    flex: 1;
+    padding: 40px;
+    background-color: #f4f6f9;
+}
+
+.content h1 {
+    margin-top: 0;
+}

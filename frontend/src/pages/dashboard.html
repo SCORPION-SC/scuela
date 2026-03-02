@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Refaccionaria</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <h2>Refaccionaria</h2>
+
+        <a href="clientes.html">Clientes</a>
+        <a href="productos.html">Productos</a>
+        <a href="ventas.html">Ventas</a>
+        <a href="compras.html">Compras</a>
+        <a href="proveedores.html">Proveedores</a>
+        <a href="categorias.html">Categorías</a>
+        <a href="marcas.html">Marcas</a>
+
+        <button onclick="logout()">
+            <i class="fas fa-right-from-bracket"></i> Cerrar sesión
+        </button>
+    </div>
+
+    <div class="content">
+        <h1 id="bienvenida"></h1>
+        <p>Sistema de gestión de refaccionaria</p>
+    </div>
+
+</div>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>

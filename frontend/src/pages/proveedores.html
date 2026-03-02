@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Proveedores</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/clientes.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <div class="sidebar">
+        <a href="dashboard.html">← Volver</a>
+    </div>
+
+    <div class="content">
+        <h2>Gestión de Proveedores</h2>
+        <!-- FORMULARIO -->
+        <div class="card">
+            <div class="form-container">
+                <input type="hidden" id="id_proveedor">
+                <input type="text" id="nombre" placeholder="Nombre">
+                <input type="text" id="telefono" placeholder="Teléfono">
+                <input type="email" id="email" placeholder="Email">
+                <input type="text" id="direccion" placeholder="Dirección">
+                <input type="text" id="rfc" placeholder="RFC">
+                <button class="btn btn-primary" onclick="guardarProveedor()">
+                    Guardar Proveedor
+                </button>
+
+            </div>
+        </div>
+        <!-- BUSCADOR -->
+        <input type="text" id="buscar" placeholder="Buscar proveedor..." onkeyup="buscarProveedor()">
+        <!-- TABLA -->
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>RFC</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaProveedores"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EDITAR PROVEEDOR -->
+<div id="modalEditar" class="modal">
+  <div class="modal-content">
+    <h3>Actualizar Proveedor</h3>
+
+    <input type="hidden" id="edit_id">
+
+    <input type="text" id="edit_nombre" placeholder="Nombre">
+    <input type="text" id="edit_telefono" placeholder="Teléfono">
+    <input type="email" id="edit_email" placeholder="Email">
+    <input type="text" id="edit_direccion" placeholder="Dirección">
+    <input type="text" id="edit_rfc" placeholder="RFC">
+
+    <div class="modal-buttons">
+        <button class="btn btn-warning" onclick="actualizarProveedor()">
+            Actualizar
+        </button>
+        <button class="btn btn-danger" onclick="cerrarModal()">
+            Cancelar
+        </button>
+    </div>
+    
+  </div>
+</div>
+
+<div id="contenedorMensajes"></div>
+
+<script src="../js/proveedores.js"></script>
+</body>
+</html>

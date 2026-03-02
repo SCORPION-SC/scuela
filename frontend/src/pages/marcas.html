@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Marcas</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/clientes.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <div class="sidebar">
+        <a href="dashboard.html">← Volver</a>
+    </div>
+
+    <div class="content">
+        <h2>Gestión de Marcas</h2>
+        <div class="card">
+            <div class="form-container">
+                <input type="hidden" id="id_marca">
+                <input type="text" id="nombre" placeholder="Nombre">
+                <input type="text" id="descripcion" placeholder="Descripción">
+                <button class="btn btn-primary" onclick="guardarMarca()">
+                    Guardar Marca
+                </button>
+            </div>
+        </div>
+        <input type="text" id="buscar" placeholder="Buscar marca..." onkeyup="buscarMarca()">
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaMarcas"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="modalEditar" class="modal">
+  <div class="modal-content">
+    <h3>Actualizar Marca</h3>
+    <input type="hidden" id="edit_id">
+    <input type="text" id="edit_nombre">
+    <input type="text" id="edit_descripcion">
+    <div class="modal-buttons">
+        <button class="btn btn-warning" onclick="actualizarMarca()">Actualizar</button>
+        <button class="btn btn-danger" onclick="cerrarModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="contenedorMensajes"></div>
+
+<script src="../js/marcas.js"></script>
+</body>
+</html>

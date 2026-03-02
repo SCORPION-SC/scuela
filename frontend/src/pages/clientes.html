@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/clientes.css">
+</head>
+<body>
+<div class="dashboard">
+
+    <div class="sidebar">
+        <a href="dashboard.html">← Volver</a>
+    </div>
+
+    <div class="content">
+        <h2>Gestión de Clientes</h2>
+        <!-- FORMULARIO -->
+        <div class="card">
+            <div class="form-container">
+                <input type="text" id="nombre" placeholder="Nombre">
+                <input type="text" id="telefono" placeholder="Teléfono">
+                <input type="email" id="email" placeholder="Email">
+                <input type="text" id="direccion" placeholder="Dirección">
+
+                <button class="btn btn-primary" onclick="guardarCliente()">
+                    Guardar Cliente
+                </button>
+            </div>
+        </div>
+        <!-- BUSCADOR -->
+        <input type="text" id="buscar" placeholder="Buscar cliente..." onkeyup="buscarCliente()">
+        <!-- TABLA -->
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaClientes"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div id="modalEditar" class="modal">
+  <div class="modal-content">
+    <h3>Actualizar Cliente</h3>
+    <input type="hidden" id="edit_id">
+    <input type="text" id="edit_nombre" placeholder="Nombre">
+    <input type="text" id="edit_telefono" placeholder="Teléfono">
+    <input type="email" id="edit_email" placeholder="Email">
+    <input type="text" id="edit_direccion" placeholder="Dirección">
+    <div class="modal-buttons">
+        <button class="btn btn-warning" onclick="actualizarCliente()">Actualizar</button>
+        <button class="btn btn-danger" onclick="cerrarModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="contenedorMensajes"></div>
+
+<script src="../js/clientes.js"></script>
+</body>
+</html>
