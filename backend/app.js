@@ -32,12 +32,22 @@ app.use('/api/compras', comprasRoutes);
 
 // RUTA BASE
 app.get('/', (req, res) => {
-    res.send('API Refaccionaria funcionando');
+    res.json({ mensaje: 'API Refaccionaria funcionando' });
 });
 
 // PUERTO
 const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-    console.log(`Servidor corriendo en puerto  http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`✅ Servidor en: http://192.168.1.85:${PORT}`);
 });
+
+// MANEJO DE ERRORES NO CAPTURADOS
+process.on('unhandledRejection', (error) => {
+    console.error('❌ Error no manejado:', error.message);
+});
+
+process.on('uncaughtException', (error) => {
+    console.error('❌ Excepción no capturada:', error.message);
+    process.exit(1);
+});
+

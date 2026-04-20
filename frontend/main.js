@@ -7,19 +7,21 @@ if (require('electron-squirrel-startup')) {
 }
 
 const createWindow = () => {
-  // Create the browser window.
   const mainWindow = new BrowserWindow({
-    width: 800,
-    height: 600,
+    width: 1000,
+    height: 800,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
+      // CORRECCIÓN: Se agrega 'src/' a la ruta del preload
+      preload: path.join(__dirname, 'src/preload.js'),
+      nodeIntegration: false,
+      contextIsolation: true
     },
   });
 
-  // and load the index.html of the app.
+  // Carga el archivo principal desde la carpeta src
   mainWindow.loadFile(path.join(__dirname, 'src/index.html'));
 
-  // Open the DevTools.
+  // Abre las herramientas de desarrollo automáticamente para ver errores
   mainWindow.webContents.openDevTools();
 };
 

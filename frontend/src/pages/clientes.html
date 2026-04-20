@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' http://192.168.1.79:3000; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
     <title>Clientes</title>
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/clientes.css">
@@ -23,13 +25,13 @@
                 <input type="email" id="email" placeholder="Email">
                 <input type="text" id="direccion" placeholder="Dirección">
 
-                <button class="btn btn-primary" onclick="guardarCliente()">
+                <button class="btn btn-primary btn-guardar">
                     Guardar Cliente
                 </button>
             </div>
         </div>
         <!-- BUSCADOR -->
-        <input type="text" id="buscar" placeholder="Buscar cliente..." onkeyup="buscarCliente()">
+        <input type="text" id="buscar" placeholder="Buscar cliente...">
         <!-- TABLA -->
         <div class="card">
             <table>
@@ -57,8 +59,8 @@
     <input type="email" id="edit_email" placeholder="Email">
     <input type="text" id="edit_direccion" placeholder="Dirección">
     <div class="modal-buttons">
-        <button class="btn btn-warning" onclick="actualizarCliente()">Actualizar</button>
-        <button class="btn btn-danger" onclick="cerrarModal()">Cancelar</button>
+        <button class="btn btn-warning btn-actualizar">Actualizar</button>
+        <button class="btn btn-danger btn-cerrar-modal">Cancelar</button>
     </div>
   </div>
 </div>

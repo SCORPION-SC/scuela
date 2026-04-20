@@ -3,9 +3,9 @@ if (!localStorage.getItem("token")) {
     window.location.href = "../index.html";
 }
 
-const API_COMPRAS = "http://localhost:3000/api/compras";
-const API_PROVEEDORES = "http://localhost:3000/api/proveedores";
-const API_PRODUCTOS = "http://localhost:3000/api/productos";
+const API_COMPRAS = "http://192.168.1.79:3000/api/compras";
+const API_PROVEEDORES = "http://192.168.1.79:3000/api/proveedores";
+const API_PRODUCTOS = "http://192.168.1.79:3000/api/productos";
 
 const token = localStorage.getItem("token");
 
@@ -109,8 +109,7 @@ function renderCarrito() {
                 <td>${item.cantidad}</td>
                 <td>$${subtotal.toFixed(2)}</td>
                 <td>
-                    <button class="btn btn-danger"
-                        onclick="eliminarProducto(${index})">
+                    <button class="btn btn-danger btn-eliminar-carrito" data-index="${index}">
                         X
                     </button>
                 </td>
@@ -182,8 +181,7 @@ async function cargarCompras() {
                 <td>$${c.total}</td>
                 <td>${new Date(c.fecha).toLocaleString()}</td>
                 <td>
-                    <button class="btn btn-danger"
-                        onclick="eliminarCompra(${c.id_compra})">
+                    <button class="btn btn-danger btn-eliminar" data-id="${c.id_compra}">
                         Eliminar
                     </button>
                 </td>
@@ -210,7 +208,50 @@ async function eliminarCompra(id) {
     cargarCompras();
 }
 
+// ================= CERRAR MODAL =================
+function cerrarModal() {
+    document.getElementById("modalEditar").classList.remove("show");
+}
+
 // ================= INICIALIZAR =================
+// EVENT LISTENER PARA TODOS LOS BOTONES
+document.addEventListener('click', function(e) {
+    // Botón agregar producto
+    if (e.target && e.target.classList.contains('btn-agregar')) {
+        agregarProducto();
+    }
+
+    // Botón finalizar compra
+    if (e.target && e.target.classList.contains('btn-finalizar')) {
+        finalizarCompra();
+    }
+
+    // Botón cerrar modal
+    if (e.target && e.target.classList.contains('btn-cerrar-modal')) {
+        cerrarModal();
+    }
+
+    // Botón eliminar del carrito
+    if (e.target && e.target.classList.contains('btn-eliminar-carrito')) {
+        const index = e.target.getAttribute('data-index');
+        eliminarProducto(index);
+    }
+
+    // Botón eliminar compra
+    if (e.target && e.target.classList.contains('btn-eliminar')) {
+        const id = e.target.getAttribute('data-id');
+        eliminarCompra(id);
+    }
+});
+
+// Cerrar modal al hacer clic afuera
+window.onclick = function(event) {
+    const modal = document.getElementById("modalEditar");
+    if (event.target === modal) {
+        cerrarModal();
+    }
+}
+
 cargarProveedores();
 cargarProductos();
 cargarCompras();

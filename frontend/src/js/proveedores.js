@@ -3,7 +3,7 @@ if (!localStorage.getItem("token")) {
     window.location.href = "../index.html";
 }
 
-const API = "http://localhost:3000/api/proveedores";
+const API = "http://192.168.1.79:3000/api/proveedores";
 const token = localStorage.getItem("token");
 const usuario = JSON.parse(localStorage.getItem("usuario"));
 let proveedoresGlobal = [];
@@ -29,13 +29,13 @@ async function cargarProveedores() {
     tabla.innerHTML = "";
     proveedores.forEach(p => {
         let botones = `
-            <button class="btn btn-warning" onclick="editarProveedor(${p.id_proveedor})">
+            <button class="btn btn-warning btn-editar" data-id="${p.id_proveedor}">
                 Editar
             </button>
         `;
         if (usuario.id_rol === 1) {
             botones += `
-                <button class="btn btn-danger" onclick="eliminarProveedor(${p.id_proveedor})">
+                <button class="btn btn-danger btn-eliminar" data-id="${p.id_proveedor}">
                     Eliminar
                 </button>
             `;
@@ -106,7 +106,7 @@ async function guardarProveedor() {
 }
 
 // EDITAR
-function editarProveedor(id) {
+function abrirModal(id) {
     const p = proveedoresGlobal.find(x => Number(x.id_proveedor) === Number(id));
     if (!p) return;
 
@@ -117,18 +117,11 @@ function editarProveedor(id) {
     document.getElementById("edit_direccion").value = p.direccion || "";
     document.getElementById("edit_rfc").value = p.rfc || "";
 
-    document.getElementById("modalEditar").style.display = "flex";
+    document.getElementById("modalEditar").classList.add("show");
 }
 
 function cerrarModal() {
-    document.getElementById("modalEditar").style.display = "none";
-
-    window.onclick = function(event) {
-    const modal = document.getElementById("modalEditar");
-    if (event.target === modal) {
-        modal.style.display = "none";
-    }
-}
+    document.getElementById("modalEditar").classList.remove("show");
 }
 
 // ACTUALIZAR
@@ -179,6 +172,47 @@ async function eliminarProveedor(id) {
     }
     mostrarMensaje(resultado.message, "danger");
     cargarProveedores();
+}
+
+// EVENT LISTENER PARA TODOS LOS BOTONES
+document.addEventListener('click', function(e) {
+    // Botón guardar
+    if (e.target && e.target.classList.contains('btn-guardar')) {
+        guardarProveedor();
+    }
+
+    // Botón editar
+    if (e.target && e.target.classList.contains('btn-editar')) {
+        const id = e.target.getAttribute('data-id');
+        abrirModal(id);
+    }
+
+    // Botón eliminar
+    if (e.target && e.target.classList.contains('btn-eliminar')) {
+        const id = e.target.getAttribute('data-id');
+        eliminarProveedor(id);
+    }
+
+    // Botón actualizar
+    if (e.target && e.target.classList.contains('btn-actualizar')) {
+        actualizarProveedor();
+    }
+
+    // Botón cerrar modal
+    if (e.target && e.target.classList.contains('btn-cerrar-modal')) {
+        cerrarModal();
+    }
+});
+
+// Listener para búsqueda
+document.getElementById('buscar').addEventListener('keyup', buscarProveedor);
+
+// Cerrar modal al hacer clic fuera del contenido
+window.onclick = function(event) {
+    const modal = document.getElementById("modalEditar");
+    if (event.target === modal) {
+        cerrarModal();
+    }
 }
 
 // BUSCAR

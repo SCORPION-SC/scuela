@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- Una representación simplificada del casco basada en la imagen enviada -->
+    <path
+        android:fillColor="#FF6B6B"
+        android:pathData="M432,256c0-97.2-78.8-176-176-176S80,158.8,80,256v64h352V256z" />
+    <path
+        android:fillColor="#4D4D4D"
+        android:pathData="M80,320h352v64H80V320z" />
+    <path
+        android:fillColor="#A0E7E5"
+        android:pathData="M150,200h212v80H150V200z" />
+</vector>

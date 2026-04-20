@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' http://192.168.1.79:3000; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
 <title>Productos</title>
 <link rel="stylesheet" href="../css/dashboard.css">
 <link rel="stylesheet" href="../css/clientes.css">
@@ -9,53 +11,41 @@
 <body>
 
 <div class="dashboard">
-
-    <div class="sidebar" id="sidebar">
+    <div class="sidebar">
         <a href="dashboard.html">← Volver</a>
     </div>
 
     <div class="content">
         <h2>Gestión de Productos</h2>
 
-        <!-- FORMULARIO -->
         <div class="card">
+            <h3>Agregar Nueva Refacción</h3>
             <div class="form-container">
-                <input type="hidden" id="id_producto">
-
-                <input type="text" id="nombre" placeholder="Nombre">
-                <input type="text" id="descripcion" placeholder="Descripción">
-
-                <input type="number" id="precio_compra" placeholder="Precio Compra">
+                <input type="text" id="nombre" placeholder="Nombre del producto">
                 <input type="number" id="precio_venta" placeholder="Precio Venta">
-
-                <input type="number" id="stock" placeholder="Stock">
-                <input type="number" id="stock_minimo" placeholder="Stock mínimo">
-
-                <select id="categoria"></select>
-                <select id="marca"></select>
-                <select id="proveedor"></select>
-
-                <button class="btn btn-primary" onclick="guardarProducto()">
-                    Guardar Producto
+                <input type="number" id="stock" placeholder="Stock Inicial">
+                <select id="categoria" title="Categoría">
+                    <option value="" disabled selected>Categoría</option>
+                </select>
+                <select id="marca" title="Marca">
+                    <option value="" disabled selected>Marca</option>
+                </select>
+                <button class="btn btn-primary btn-guardar">
+                    Registrar Producto
                 </button>
             </div>
         </div>
 
-        <!-- BUSCADOR -->
-        <input type="text" id="buscar" placeholder="Buscar producto..." onkeyup="buscarProducto()">
-
-        <!-- TABLA -->
         <div class="card">
+            <input type="text" id="buscar" placeholder="Buscar por nombre o marca...">
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>Nombre</th>
-                            <th>Precio Venta</th>
-                            <th>Stock</th>
-                            <th>Categoría</th>
+                            <th>Producto</th>
                             <th>Marca</th>
-                            <th>Proveedor</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -79,15 +69,17 @@
     <input type="number" id="edit_precio_venta" placeholder="Precio Venta">
     <input type="number" id="edit_stock" placeholder="Stock">
     <input type="number" id="edit_stock_minimo" placeholder="Stock mínimo">
-    <select id="edit_categoria"></select>
-    <select id="edit_marca"></select>
-    <select id="edit_proveedor"></select>
-
+    <label for="edit_categoria">Categoría:</label>
+        <select id="edit_categoria"></select>
+    <label for="edit_marca">Marca:</label>
+        <select id="edit_marca"></select>
+    <label for="edit_proveedor">Proveedor:</label>
+        <select id="edit_proveedor"></select>
     <div class="modal-buttons">
-        <button class="btn btn-warning" onclick="actualizarProducto()">
+        <button class="btn btn-warning btn-actualizar">
             Actualizar
         </button>
-        <button class="btn btn-danger" onclick="cerrarModal()">
+        <button class="btn btn-danger btn-cerrar-modal">
             Cancelar
         </button>
     </div>

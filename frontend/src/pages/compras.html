@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' http://192.168.1.79:3000; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
 <title>Compras</title>
 <link rel="stylesheet" href="../css/dashboard.css">
 <link rel="stylesheet" href="../css/clientes.css">
@@ -21,12 +23,12 @@
         <div class="card">
 
             <label>Proveedor:</label>
-            <select id="proveedor"></select>
+            <select id="proveedor" title="Proveedor"></select>
 
             <div class="form-container">
-                <select id="producto"></select>
+                <select id="producto" title="Producto"></select>
                 <input type="number" id="cantidad" placeholder="Cantidad" min="1">
-                <button class="btn btn-primary" onclick="agregarProducto()">
+                <button class="btn btn-primary btn-agregar">
                     Agregar
                 </button>
             </div>
@@ -48,7 +50,7 @@
 
             <h3>Total: $<span id="total">0.00</span></h3>
 
-            <button class="btn btn-success" onclick="finalizarCompra()">
+            <button class="btn btn-success btn-finalizar">
                 Registrar Compra
             </button>
 
@@ -87,10 +89,10 @@
     <div id="detalleEditar"></div>
 
     <div class="modal-buttons">
-        <button class="btn btn-warning" onclick="guardarEdicion()">
+        <button class="btn btn-warning btn-guardar-cambios">
             Guardar Cambios
         </button>
-        <button class="btn btn-danger" onclick="cerrarModal()">
+        <button class="btn btn-danger btn-cerrar-modal">
             Cancelar
         </button>
     </div>

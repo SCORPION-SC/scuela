@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' http://192.168.1.79:3000; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
     <title>Categorías</title>
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/clientes.css"> <!-- reutilizamos estilos -->
@@ -24,14 +26,14 @@
                 <input type="text" id="nombre" placeholder="Nombre categoría">
                 <input type="text" id="descripcion" placeholder="Descripción">
 
-                <button class="btn btn-primary" onclick="guardarCategoria()">
+                <button class="btn btn-primary btn-guardar">
                     Guardar Categoría
                 </button>
             </div>
         </div>
 
         <!-- BUSCADOR -->
-        <input type="text" id="buscar" placeholder="Buscar categoría..." onkeyup="buscarCategoria()">
+        <input type="text" id="buscar" placeholder="Buscar categoría...">
 
         <!-- TABLA -->
         <div class="card">
@@ -61,8 +63,8 @@
     <input type="text" id="edit_descripcion" placeholder="Descripción">
 
     <div class="modal-buttons">
-        <button class="btn btn-warning" onclick="actualizarCategoria()">Actualizar</button>
-        <button class="btn btn-danger" onclick="cerrarModal()">Cancelar</button>
+        <button class="btn btn-warning btn-actualizar">Actualizar</button>
+        <button class="btn btn-danger btn-cerrar-modal">Cancelar</button>
     </div>
   </div>
 </div>

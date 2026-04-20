@@ -3,12 +3,10 @@ if (!localStorage.getItem("token")) {
     window.location.href = "../index.html";
 }
 
-const API_VENTAS = "http://localhost:3000/api/ventas";
-const API_CLIENTES = "http://localhost:3000/api/clientes";
-const API_PRODUCTOS = "http://localhost:3000/api/productos";
-
+const API_VENTAS = "http://192.168.1.79:3000/api/ventas";
+const API_CLIENTES = "http://192.168.1.79:3000/api/clientes";
+const API_PRODUCTOS = "http://192.168.1.79:3000/api/productos";
 const token = localStorage.getItem("token");
-
 let carrito = [];
 let productosGlobal = [];
 
@@ -102,8 +100,7 @@ function renderCarrito() {
                 <td>${item.cantidad}</td>
                 <td>$${subtotal.toFixed(2)}</td>
                 <td>
-                    <button class="btn btn-danger"
-                        onclick="eliminarProducto(${index})">
+                    <button class="btn btn-danger btn-eliminar-carrito" data-index="${index}">
                         X
                     </button>
                 </td>
@@ -171,8 +168,8 @@ async function cargarVentas() {
                 <td>$${v.total}</td>
                 <td>${new Date(v.fecha).toLocaleString()}</td>
                 <td>
-                    <button class="btn btn-warning"
-                        onclick="abrirModal(${v.id_venta})">
+                    <button class="btn btn-warning btn-editar"
+                        data-id="${v.id_venta}">
                         Ver / Editar
                     </button>
                 </td>
@@ -204,11 +201,11 @@ async function abrirModal(id) {
     });
 
     document.getElementById("editDetalle").innerHTML = html;
-    document.getElementById("modalEditar").style.display = "flex";
+    document.getElementById("modalEditar").classList.add("show");
 }
 
 function cerrarModal() {
-    document.getElementById("modalEditar").style.display = "none";
+    document.getElementById("modalEditar").classList.remove("show");
 }
 
 // ================= GUARDAR ACTUALIZACIÓN =================
@@ -242,6 +239,49 @@ async function guardarActualizacion() {
     mostrarMensaje("Venta actualizada correctamente");
     cerrarModal();
     cargarVentas();
+}
+
+// ================= EVENT LISTENERS =================
+document.addEventListener('click', function(e) {
+    // Botón agregar producto
+    if (e.target && e.target.classList.contains('btn-agregar')) {
+        agregarProducto();
+    }
+
+    // Botón finalizar venta
+    if (e.target && e.target.classList.contains('btn-finalizar')) {
+        finalizarVenta();
+    }
+
+    // Botón guardar cambios (modal)
+    if (e.target && e.target.classList.contains('btn-guardar-cambios')) {
+        guardarActualizacion();
+    }
+
+    // Botón cerrar modal
+    if (e.target && e.target.classList.contains('btn-cerrar-modal')) {
+        cerrarModal();
+    }
+
+    // Botón eliminar del carrito
+    if (e.target && e.target.classList.contains('btn-eliminar-carrito')) {
+        const index = e.target.getAttribute('data-index');
+        eliminarProducto(index);
+    }
+
+    // Botón editar venta
+    if (e.target && e.target.classList.contains('btn-editar')) {
+        const id = e.target.getAttribute('data-id');
+        abrirModal(id);
+    }
+});
+
+// Cerrar modal al hacer clic afuera
+window.onclick = function(event) {
+    const modal = document.getElementById("modalEditar");
+    if (event.target === modal) {
+        cerrarModal();
+    }
 }
 
 cargarClientes();

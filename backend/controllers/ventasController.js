@@ -218,45 +218,47 @@ exports.actualizarVenta = async (req, res) => {
 };
 
 // ELIMINAR VENTA (SOLO ADMIN)
-
+// ELIMINAR VENTA
 exports.eliminarVenta = async (req, res) => {
     const connection = await db.getConnection();
-
     try {
         const { id } = req.params;
         await connection.beginTransaction();
-        // Devolver stock antes de eliminar
-        const [detalles] = await connection.query(
-            'SELECT * FROM detalle_venta WHERE id_venta = ?',
-            [id]
-        );
-
+        
+        const [detalles] = await connection.query('SELECT * FROM detalle_venta WHERE id_venta = ?', [id]);
         for (const item of detalles) {
-            await connection.query(
-                'UPDATE productos SET stock = stock + ? WHERE id_producto = ?',
-                [item.cantidad, item.id_producto]
-            );
+            await connection.query('UPDATE productos SET stock = stock + ? WHERE id_producto = ?', [item.cantidad, item.id_producto]);
         }
-
-        await connection.query(
-            'DELETE FROM detalle_venta WHERE id_venta = ?',
-            [id]
-        );
-
-        await connection.query(
-            'DELETE FROM ventas WHERE id_venta = ?',
-            [id]
-        );
+        await connection.query('DELETE FROM detalle_venta WHERE id_venta = ?', [id]);
+        await connection.query('DELETE FROM ventas WHERE id_venta = ?', [id]);
 
         await connection.commit();
-
         res.json({ message: 'Venta eliminada correctamente' });
-
     } catch (error) {
         await connection.rollback();
-        console.error(error);
         res.status(500).json({ message: 'Error al eliminar venta' });
     } finally {
         connection.release();
+    }
+}; // <--- AQUÍ TERMINA ELIMINAR
+
+// ✅ ESTA FUNCIÓN DEBE ESTAR AFUERA, ASÍ:
+exports.obtenerCorteHoy = async (req, res) => {
+    try {
+        const query = `
+            SELECT 
+                CURDATE() as fecha,
+                IFNULL(SUM(total), 0) as total_ventas,
+                COUNT(id_venta) as cantidad_ventas,
+                0 as total_descuentos,
+                IFNULL(SUM(total), 0) as neto
+            FROM ventas 
+            WHERE DATE(fecha) = CURDATE()
+        `;
+        const [resultado] = await db.query(query);
+        res.json(resultado[0]);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Error al obtener el corte' });
     }
 };

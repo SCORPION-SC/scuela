@@ -3,7 +3,7 @@ if (!localStorage.getItem("token")) {
     window.location.href = "../index.html";
 }
 
-const API = "http://localhost:3000/api/clientes";
+const API = "http://192.168.1.79:3000/api/clientes";
 const token = localStorage.getItem("token");
 
 let clientesGlobal = [];
@@ -38,8 +38,8 @@ async function cargarClientes() {
                     <td data-label="Teléfono">${cliente.telefono || ''}</td>
                     <td data-label="Email">${cliente.email || ''}</td>
                     <td data-label="Acciones" class="acciones">
-                        <button class="btn btn-warning" onclick="abrirModal(${cliente.id_cliente})">Editar</button>
-                        <button class="btn btn-danger" onclick="eliminarCliente(${cliente.id_cliente})">Eliminar</button>
+                        <button class="btn btn-warning btn-editar" data-id="${cliente.id_cliente}">Editar</button>
+                        <button class="btn btn-danger btn-eliminar" data-id="${cliente.id_cliente}">Eliminar</button>
                     </td>
                 </tr>
             `;
@@ -92,12 +92,12 @@ function abrirModal(id) {
         document.getElementById("edit_telefono").value = cliente.telefono || "";
         document.getElementById("edit_email").value = cliente.email || "";
         document.getElementById("edit_direccion").value = cliente.direccion || "";
-        document.getElementById("modalEditar").style.display = "flex";
+        document.getElementById("modalEditar").classList.add("show");
 }
 
 // CERRAR MODAL
 function cerrarModal() {
-    document.getElementById("modalEditar").style.display = "none";
+    document.getElementById("modalEditar").classList.remove("show");
 }
 
 // ACTUALIZAR CLIENTE
@@ -169,4 +169,37 @@ function limpiarFormulario() {
     document.getElementById("email").value = "";
     document.getElementById("direccion").value = "";
 }
+
+// EVENT LISTENER PARA TODOS LOS BOTONES
+document.addEventListener('click', function(e) {
+    // Botón guardar
+    if (e.target && e.target.classList.contains('btn-guardar')) {
+        guardarCliente();
+    }
+
+    // Botón editar
+    if (e.target && e.target.classList.contains('btn-editar')) {
+        const id = e.target.getAttribute('data-id');
+        abrirModal(id);
+    }
+
+    // Botón eliminar
+    if (e.target && e.target.classList.contains('btn-eliminar')) {
+        const id = e.target.getAttribute('data-id');
+        eliminarCliente(id);
+    }
+
+    // Botón actualizar
+    if (e.target && e.target.classList.contains('btn-actualizar')) {
+        actualizarCliente();
+    }
+
+    // Botón cerrar modal
+    if (e.target && e.target.classList.contains('btn-cerrar-modal')) {
+        cerrarModal();
+    }
+});
+
+// Listener para búsqueda
+document.getElementById('buscar').addEventListener('keyup', buscarCliente);
 cargarClientes();

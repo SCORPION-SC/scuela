@@ -7,7 +7,7 @@ form.addEventListener('submit', async (e) => {
     const correo = document.getElementById('correo').value;
     const password = document.getElementById('password').value;
 
-    const res = await fetch('http://localhost:3000/api/auth/login', {
+    const res = await fetch('http://192.168.1.79:3000/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ correo, password })

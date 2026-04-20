@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' http://192.168.1.79:3000; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+    <title>Refaccionaria - Registro</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Registro</h1>
+        <form id="registerForm">
+            <input type="text" id="nombre" placeholder="Nombre completo" required>
+            <input type="email" id="correo" placeholder="Correo electrónico" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+
+            <select id="rol" required>
+                <option value="" disabled selected>Selecciona un rol</option>
+                <option value="1">Administrador</option>
+                <option value="2">Vendedor / Usuario</option>
+            </select>
+
+            <button type="submit">Registrar Usuario</button>
+            
+            <p>¿Ya tienes cuenta?</p>
+            <a href="../index.html">Volver al Login</a>
+        </form>
+
+        <p id="mensajeError"></p>
+    </div>
+
+    <script src="../js/register.js"></script>
+</body>
+</html>

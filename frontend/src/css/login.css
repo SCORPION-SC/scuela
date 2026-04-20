@@ -1,0 +1,146 @@
+/* src/css/login.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+/* --- ESTA ES LA PARTE QUE FALTABA PARA EL RECUADRO BLANCO --- */
+.login-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 380px;
+    margin: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    /* Animación de entrada */
+    animation: slideInDown 0.8s ease-out;
+}
+
+.login-container h1 {
+    margin-bottom: 30px;
+    color: #1e3c72;
+    font-size: 2.5rem;
+    font-weight: 800;
+    animation: floatTitle 3s ease-in-out infinite;
+}
+
+.login-container input, 
+.login-container select {
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* Estilo específico para el selector */
+.login-container select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e3c72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 15px;
+}
+
+.login-container input:focus,
+.login-container select:focus {
+    border-color: #6a11cb;
+    outline: none;
+    transform: scale(1.02);
+    background: #fff;
+    box-shadow: 0 0 10px rgba(106, 17, 203, 0.1);
+}
+
+.login-container button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+}
+
+.login-container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(37, 117, 252, 0.5);
+}
+
+.login-container a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #6a11cb;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.login-container a:hover {
+    color: #2575fc;
+    transform: scale(1.05);
+}
+
+@media (max-width: 500px) {
+    .login-container {
+        padding: 30px 20px;
+        border-radius: 16px;
+    }
+
+    .login-container h1 {
+        font-size: 2rem;
+    }
+
+    .login-container input,
+    .login-container select,
+    .login-container button {
+        padding: 14px;
+    }
+
+    .login-container a {
+        font-size: 0.95rem;
+    }
+}
+
+/* --- Animaciones --- */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes slideInDown {
+    0% { opacity: 0; transform: translateY(-70px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatTitle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}

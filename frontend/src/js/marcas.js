@@ -2,7 +2,7 @@ if (!localStorage.getItem("token")) {
     window.location.href = "../index.html";
 }
 
-const API = "http://localhost:3000/api/marcas";
+const API = "http://192.168.1.79:3000/api/marcas";
 const token = localStorage.getItem("token");
 const usuario = JSON.parse(localStorage.getItem("usuario"));
 
@@ -33,14 +33,14 @@ async function cargarMarcas() {
     marcas.forEach(m => {
 
         let botones = `
-            <button class="btn btn-warning" onclick="abrirModal(${m.id_marca})">
+            <button class="btn btn-warning btn-editar" data-id="${m.id_marca}">
                 Editar
             </button>
         `;
 
         if (usuario.id_rol === 1) {
             botones += `
-                <button class="btn btn-danger" onclick="eliminarMarca(${m.id_marca})">
+                <button class="btn btn-danger btn-eliminar" data-id="${m.id_marca}">
                     Eliminar
                 </button>
             `;
@@ -98,11 +98,11 @@ function abrirModal(id) {
     document.getElementById("edit_id").value = m.id_marca;
     document.getElementById("edit_nombre").value = m.nombre;
     document.getElementById("edit_descripcion").value = m.descripcion || "";
-    document.getElementById("modalEditar").style.display = "flex";
+    document.getElementById("modalEditar").classList.add("show");
 }
 
 function cerrarModal() {
-    document.getElementById("modalEditar").style.display = "none";
+    document.getElementById("modalEditar").classList.remove("show");
 }
 
 // Actualizar
@@ -167,8 +167,41 @@ function limpiarFormulario() {
 window.onclick = function(event) {
     const modal = document.getElementById("modalEditar");
     if (event.target === modal) {
-        modal.style.display = "none";
+        modal.classList.remove("show");
     }
 }
+
+// EVENT LISTENER PARA BOTONES
+document.addEventListener('click', function(e) {
+    // Botón guardar
+    if (e.target && e.target.classList.contains('btn-guardar')) {
+        guardarMarca();
+    }
+
+    // Botón editar
+    if (e.target && e.target.classList.contains('btn-editar')) {
+        const id = e.target.getAttribute('data-id');
+        abrirModal(id);
+    }
+
+    // Botón eliminar
+    if (e.target && e.target.classList.contains('btn-eliminar')) {
+        const id = e.target.getAttribute('data-id');
+        eliminarMarca(id);
+    }
+
+    // Botón actualizar en modal
+    if (e.target && e.target.classList.contains('btn-actualizar')) {
+        actualizarMarca();
+    }
+
+    // Botón cerrar modal
+    if (e.target && e.target.classList.contains('btn-cerrar-modal')) {
+        cerrarModal();
+    }
+});
+
+// EVENT LISTENER PARA BÚSQUEDA
+document.getElementById('buscar').addEventListener('keyup', buscarMarca);
 
 cargarMarcas();

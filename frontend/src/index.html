@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' http://192.168.1.79:3000; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
     <title>Refaccionaria - Login</title>
-    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="./css/login.css">
 </head>
 <body>
     <div class="login-container">
@@ -14,6 +14,8 @@
             <input type="email" id="correo" placeholder="Correo" required>
             <input type="password" id="password" placeholder="Contraseña" required>
             <button type="submit">Ingresar</button>
+        <p>¿No tienes cuenta?</p>
+        <a href="pages/registro.html">Crear usuario</a>
         </form>
         <p id="mensajeError" style="color:red;"></p>
     </div>

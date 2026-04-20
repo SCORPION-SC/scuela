@@ -1,213 +1,297 @@
-/* ===== LAYOUT ===== */
-.dashboard {
-    display: flex;
-    min-height: 100vh;
-}
+/* ===== LAYOUT & CARDS ===== */
+.dashboard { display: flex; min-height: 100vh; background-color: #f4f7fa; }
+.content { width: 100%; padding: 25px; box-sizing: border-box; }
 
-.content {
-    width: 100%;
-    padding: 20px;
-    box-sizing: border-box;
-}
-
-/* ===== CARDS ===== */
 .card {
     background: white;
     padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
     margin-bottom: 20px;
+    border: 1px solid #eef2f7;
 }
 
-/* ===== FORMULARIO ===== */
+/* ===== FORMULARIO INTELIGENTE (CORREGIDO) ===== */
 .form-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    /* Esto hace que los campos se acomoden solos según el espacio disponible */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 15px;
+    align-items: end;
 }
 
-.form-container input {
-    padding: 10px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
+/* Estilo unificado para Inputs y Selects */
+.form-container input, 
+.form-container select,
+.modal-content input,
+.modal-content select,
+#buscar {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
     outline: none;
-    transition: 0.2s;
+    font-size: 14px;
+    transition: 0.3s;
+    box-sizing: border-box;
 }
 
-.form-container input:focus {
+.form-container input:focus, .form-container select:focus {
     border-color: #1e3c72;
-    box-shadow: 0 0 6px rgba(30,60,114,0.2);
+    box-shadow: 0 0 0 3px rgba(30,60,114,0.1);
+}
+
+/* Formato para los SELECTS (Para que no se vean viejos) */
+select {
+    cursor: pointer;
+    background-color: white;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 0.95rem;
 }
 
 .form-container button {
-    grid-column: span 2;
-}
-
-/* ===== BUSCADOR ===== */
-#buscar {
-    padding: 10px;
-    margin-bottom: 15px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
+    height: 45px; /* Altura consistente con los inputs */
+    grid-column: 1 / -1;
     width: 100%;
+    margin-top: 5px;
 }
 
-/* ===== TABLA ===== */
+.content h2 {
+    margin-bottom: 25px;
+    color: #1e3c72;
+    font-size: 2rem;
+}
+
+.card h3 {
+    margin-bottom: 18px;
+    color: #1e3c72;
+    font-size: 1.4rem;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 25px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+}
+
+.modal-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #1e40af;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+    z-index: 1100;
+}
+
+/* ===== TABLAS PROFESIONALES ===== */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    table-layout: auto;
-}
-
-table th, 
-table td {
-    padding: 12px;
-    border-bottom: 1px solid #eee;
-    text-align: left;
-    vertical-align: middle;
+    min-width: auto;
 }
 
 table th {
     background: #1e3c72;
     color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-table tr:hover {
-    background-color: #f5f7fa;
+table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
 }
 
-/* ===== ACCIONES ===== */
-.acciones {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-td:last-child {
-    white-space: nowrap;
-}
+table tr:hover { background-color: #f8fafc; }
 
 /* ===== BOTONES ===== */
 .btn {
-    padding: 8px 14px;
+    padding: 10px 18px;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
-    font-weight: bold;
+    font-weight: 600;
     transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.btn-primary {
-    background: #1e3c72;
-    color: white;
-}
-
-.btn-danger {
-    background: #c0392b;
-    color: white;
-}
-
-.btn-warning {
-    background: #f39c12;
-    color: black;
-}
+.btn-primary { background: #1e3c72; color: white; }
+.btn-danger { background: #e74c3c; color: white; }
+.btn-warning { background: #f39c12; color: white; }
 
 .btn:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
+    transform: translateY(-1px);
+    filter: brightness(1.1);
 }
 
-/* ===== ALERTAS ===== */
-.alert {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 12px 20px;
-    border-radius: 6px;
-    color: white;
-    font-weight: bold;
-    z-index: 1000;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    animation: fadeIn 0.3s ease-in-out;
+@media (max-width: 768px) {
+    .form-container {
+        grid-template-columns: 1fr;
+    }
+
+    .form-container button {
+        width: 100%;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .table-container {
+        margin-bottom: 15px;
+    }
+
+    table {
+        min-width: 100%;
+    }
 }
+/* ===== RESET & BASE ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; }
 
-.alert-success { background: #27ae60; }
-.alert-danger { background: #c0392b; }
-.alert-warning { background: #f39c12; }
+/* ===== LAYOUT ===== */
+.dashboard { display: flex; min-height: 100vh; }
+.content { flex: 1; padding: 30px; overflow-y: auto; }
 
-/* ===== MODAL ===== */
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    justify-content: center;
-    align-items: center;
-    animation: fadeIn 0.2s ease-in-out;
-}
-
-.modal-content {
+/* ===== TARJETAS (Donde vive el contenido) ===== */
+.card {
     background: white;
-    padding: 20px;
-    border-radius: 10px;
-    width: 320px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    animation: slideDown 0.2s ease-in-out;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+    border: 1px solid #e2e8f0;
 }
+
+h2 { margin-bottom: 20px; color: #1e3c72; font-weight: 700; }
+h3 { margin-bottom: 15px; font-size: 1.1rem; color: #64748b; }
+
+/* ===== FORMULARIO LIMPIO (El cambio clave) ===== */
+.form-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Se ajusta solo */
+    gap: 20px;
+    align-items: end;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+
+/* Inputs, Selects y Textareas iguales al Login */
+.form-container select {
+    appearance: none; /* Quita la flecha original */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px; /* Espacio para la flecha */
+} 
 
 .modal-content input {
-    padding: 8px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-}
-
-/* ===== ANIMACIONES ===== */
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes slideDown {
-    from { transform: translateY(-10px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-}
-/* =============================== */
-/* TABLA RESPONSIVE PRODUCTOS */
-/* =============================== */
-
-.table-container {
     width: 100%;
-    overflow-x: auto;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #ffffff;
+    transition: all 0.2s;
+    outline: none;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 950px; /* importante */
+.form-container input:focus, .form-container select:focus {
+    border-color: #1e3c72;
+    box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
 }
 
-table th,
-table td {
-    padding: 12px;
+/* ===== TABLAS PROFESIONALES ===== */
+.table-container { 
+    width: 100%; 
+    overflow-x: auto; 
+    border-radius: 8px; 
+    border: 1px solid #e2e8f0;
+}
+
+table { width: 100%; border-collapse: collapse; background: white; }
+
+table th {
+    background-color: #1e3c72;
+    color: white;
     text-align: left;
-    white-space: nowrap;
+    padding: 14px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
-td:last-child {
-    white-space: nowrap;
+table td {
+    padding: 14px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #475569;
+    font-size: 14px;
 }
 
-.dashboard {
-    display: flex;
-    height: 100vh;
-    overflow: hidden;
+table tr:hover { background-color: #f8fafc; }
+
+/* ===== BOTONES ===== */
+.btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.content {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-}
+.btn-primary { background: #1e3c72; color: white; width: 100%; }
+.btn-success { background: #10b981; color: white; }
+.btn-danger { background: #ef4444; color: white; }
 
+.btn:hover { transform: translateY(-1px); filter: brightness(1.1); }

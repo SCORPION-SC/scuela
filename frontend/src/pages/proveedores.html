@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' http://192.168.1.79:3000; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
 <title>Proveedores</title>
 <link rel="stylesheet" href="../css/dashboard.css">
 <link rel="stylesheet" href="../css/clientes.css">
@@ -24,14 +26,14 @@
                 <input type="email" id="email" placeholder="Email">
                 <input type="text" id="direccion" placeholder="Dirección">
                 <input type="text" id="rfc" placeholder="RFC">
-                <button class="btn btn-primary" onclick="guardarProveedor()">
+                <button class="btn btn-primary btn-guardar">
                     Guardar Proveedor
                 </button>
 
             </div>
         </div>
         <!-- BUSCADOR -->
-        <input type="text" id="buscar" placeholder="Buscar proveedor..." onkeyup="buscarProveedor()">
+        <input type="text" id="buscar" placeholder="Buscar proveedor...">
         <!-- TABLA -->
         <div class="card">
             <table>
@@ -64,10 +66,10 @@
     <input type="text" id="edit_rfc" placeholder="RFC">
 
     <div class="modal-buttons">
-        <button class="btn btn-warning" onclick="actualizarProveedor()">
+        <button class="btn btn-warning btn-actualizar">
             Actualizar
         </button>
-        <button class="btn btn-danger" onclick="cerrarModal()">
+        <button class="btn btn-danger btn-cerrar-modal">
             Cancelar
         </button>
     </div>
